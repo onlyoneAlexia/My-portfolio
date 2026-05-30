@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #FEFDFB;
+  --color-paper-warm: #F3F0E8;
+  --color-ink: #111111;
+  --color-ink-light: #444444;
+  --color-ink-muted: #888888;
+  --color-accent: #D62839;
+  --color-accent-blue: #2B6CB0;
+  --color-tape-yellow: #FFE066;
+  --color-tape-pink: #FFB3BA;
+  --color-tape-blue: #BAE1FF;
+  --color-tape-green: #BAFFC9;
+  --color-highlight: #FFF8E1;
+
+  --font-family-heading: 'Space Grotesk', sans-serif;
+  --font-family-body: 'DM Sans', sans-serif;
+  --font-family-hand: 'Caveat', cursive;
+}
+
+/* ─── Base ─── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: white;
+}
+
+body {
+  font-family: var(--font-family-body);
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(0,0,0,0.012) 1px, transparent 1px),
+    radial-gradient(circle at 75% 75%, rgba(0,0,0,0.012) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d0d0d0; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #aaa; }
+
+/* ─── Scrapbook: Tape ─── */
+.tape {
+  position: absolute;
+  height: 24px;
+  background: linear-gradient(
+    135deg,
+    rgba(255,224,102,0.7) 0%,
+    rgba(255,224,102,0.35) 100%
+  );
+  z-index: 10;
+  pointer-events: none;
+  backdrop-filter: blur(1px);
+}
+.tape-pink {
+  background: linear-gradient(135deg, rgba(255,179,186,0.65), rgba(255,179,186,0.3));
+}
+.tape-blue {
+  background: linear-gradient(135deg, rgba(186,225,255,0.65), rgba(186,225,255,0.3));
+}
+.tape-green {
+  background: linear-gradient(135deg, rgba(186,255,201,0.65), rgba(186,255,201,0.3));
+}
+
+/* ─── Scrapbook: Pin ─── */
+.pin {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle at 35% 30%, #ff7b7b, var(--color-accent));
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2), inset 0 -1px 2px rgba(0,0,0,0.15);
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* ─── Scrapbook: Card ─── */
+.scrapbook-card {
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow:
+    0 1px 2px rgba(0,0,0,0.04),
+    0 4px 16px rgba(0,0,0,0.04),
+    0 12px 40px rgba(0,0,0,0.02);
+  border-radius: 2px;
+  position: relative;
+  transition: box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.scrapbook-card:hover {
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.05),
+    0 8px 24px rgba(0,0,0,0.06),
+    0 20px 60px rgba(0,0,0,0.04);
+}
+
+/* ─── Scrapbook: Sticker ─── */
+.skill-sticker {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  border: 1.5px solid rgba(0,0,0,0.06);
+  background: white;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.25s ease;
+  font-family: var(--font-family-heading);
+  cursor: default;
+}
+.skill-sticker:hover {
+  transform: scale(1.08) rotate(0deg) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* ─── Thread Line (Projects) ─── */
+.thread-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--color-ink) 0px,
+    var(--color-ink) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  opacity: 0.1;
+}
+
+.thread-dot {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  background: var(--color-accent);
+  border-radius: 50%;
+  border: 3px solid var(--color-paper);
+  box-shadow: 0 0 0 2px rgba(214,40,57,0.15), 0 2px 6px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+/* ─── Handwritten ─── */
+.annotation {
+  font-family: var(--font-family-hand);
+  color: var(--color-ink-muted);
+}
+
+/* ─── Avatar ─── */
+.avatar-frame {
+  position: relative;
+  display: inline-block;
+}
+.avatar-frame img {
+  border: 4px solid white;
+  box-shadow:
+    0 4px 20px rgba(0,0,0,0.08),
+    0 1px 4px rgba(0,0,0,0.06);
+  object-fit: cover;
+}
+
+/* ─── Platform badges ─── */
+.badge-x {
+  background: #000;
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+.badge-medium {
+  background: #111;
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+.badge-threads { background: #000; color: #fff; font-size: 11px; }
+.badge-youtube { background: #FF0000; color: #fff; font-size: 11px; }
+
+/* ─── Content type icons ─── */
+.type-video::before { content: "▶"; margin-right: 6px; font-size: 10px; }
+.type-article::before { content: "✎"; margin-right: 6px; }
+.type-thread::before { content: "◉"; margin-right: 6px; font-size: 10px; }
+
+/* ─── Section divider ─── */
+.section-divider {
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(0,0,0,0.08) 20%,
+    rgba(0,0,0,0.08) 80%,
+    transparent
+  );
+  margin: 0 auto;
+  max-width: 300px;
+}
+
+/* ─── Professional button styles ─── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-family-heading);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid var(--color-ink);
+}
+.btn-primary:hover {
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-family-heading);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  border: 2px solid var(--color-ink);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-outline:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* ─── Smooth image loading ─── */
+img {
+  transition: opacity 0.3s ease;
+}
+
+/* ─── Twitter embed fixes ─── */
+.twitter-tweet-rendered {
+  margin: 0 !important;
+}
