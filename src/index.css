@@ -252,8 +252,3 @@ body {
 img {
   transition: opacity 0.3s ease;
 }
-
-/* ─── Twitter embed fixes ─── */
-.twitter-tweet-rendered {
-  margin: 0 !important;
-}

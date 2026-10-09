@@ -2,6 +2,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
 import Featured from './components/Featured'
+import Proofs from './components/Proofs'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
 import ContentFeed from './components/ContentFeed'
@@ -18,6 +19,8 @@ export default function App() {
         <About />
         <hr className="section-divider" />
         <Featured />
+        <hr className="section-divider" />
+        <Proofs />
         <hr className="section-divider" />
         <Skills />
         <hr className="section-divider" />

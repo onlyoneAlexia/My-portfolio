@@ -1,24 +1,42 @@
-import { useRef, useEffect } from 'react'
+import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 
-// Technical build/tutorial posts, embedded as native X (Twitter) widgets so the
-// video plays inline. Direct video.twimg.com URLs are NOT used because X blocks
-// hot-linking them from other sites (they render empty).
-const VIDEOS = [
+// Most popular posts on X (by likes), shown as plain links.
+const POSTS: {
+  type: 'video' | 'article'
+  title: string
+  date: string
+  url: string
+}[] = [
   {
-    title: 'Add crypto features to your app in minutes',
-    views: 'Starkzap tutorial',
-    url: 'https://x.com/Moon_strk/status/2041785526710145449',
+    type: 'article',
+    title: '60+ hackathons for October, in one list',
+    date: 'Oct 2026',
+    url: 'https://x.com/onlyonealexia/status/2106567216816603504',
   },
   {
+    type: 'video',
+    title: 'How to add crypto features to your app in minutes with Starkzap',
+    date: 'Apr 2026',
+    url: 'https://x.com/onlyonealexia/status/2041785526710145449',
+  },
+  {
+    type: 'video',
     title: 'Building MILO, a photo vault with Starkzap',
-    views: 'Build demo',
-    url: 'https://x.com/Moon_strk/status/2042894620183457883',
+    date: 'Apr 2026',
+    url: 'https://x.com/onlyonealexia/status/2042894620183457883',
   },
   {
-    title: 'strkBTC Faucet, how it works',
-    views: 'Walkthrough',
-    url: 'https://x.com/Moon_strk/status/2054273572244472309',
+    type: 'video',
+    title: 'Native privacy on Starknet with STRK20, explained',
+    date: 'Mar 2026',
+    url: 'https://x.com/onlyonealexia/status/2034541621459431589',
+  },
+  {
+    type: 'video',
+    title: 'BurstBay in about a minute, for the Arkiv Ideathon',
+    date: 'Aug 2026',
+    url: 'https://x.com/onlyonealexia/status/2090681110401360352',
   },
 ]
 
@@ -27,48 +45,6 @@ const EVENTS = [
   { title: 'Devconnect Argentina Volunteer', date: 'Nov 2025' },
   { title: 'Web3 Lagos Conference Volunteer', date: '2025' },
 ]
-
-function TweetEmbed({ url }: { url: string }) {
-  const containerRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const el = containerRef.current
-    if (!el) return
-
-    el.innerHTML = ''
-
-    const blockquote = document.createElement('blockquote')
-    blockquote.className = 'twitter-tweet'
-    blockquote.setAttribute('data-theme', 'light')
-    blockquote.setAttribute('data-width', '100%')
-    blockquote.setAttribute('data-dnt', 'true')
-
-    const anchor = document.createElement('a')
-    anchor.href = url
-    blockquote.appendChild(anchor)
-    el.appendChild(blockquote)
-
-    // If the widgets script is already loaded, ask it to render; otherwise inject it.
-    const w = window as unknown as {
-      twttr?: { widgets: { load: (el?: HTMLElement) => void } }
-    }
-    if (w.twttr?.widgets) {
-      w.twttr.widgets.load(el)
-    } else {
-      const script = document.createElement('script')
-      script.src = 'https://platform.twitter.com/widgets.js'
-      script.async = true
-      script.charset = 'utf-8'
-      el.appendChild(script)
-    }
-
-    return () => {
-      el.innerHTML = ''
-    }
-  }, [url])
-
-  return <div ref={containerRef} className="w-full [&>iframe]:!max-w-full" />
-}
 
 export default function ContentFeed() {
   const ref = useRef(null)
@@ -94,66 +70,49 @@ export default function ContentFeed() {
             CONTENT &amp; VIDEOS<span className="text-accent">.</span>
           </h2>
           <p className="mt-4 text-ink-muted max-w-xl text-[15px] leading-relaxed">
-            A few of my favourite posts, building in public across Web3 and
+            My most popular posts on X, building in public across Web3 and
             Starknet.
           </p>
         </motion.div>
 
-        {/* Videos grid (native X embeds) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7 items-start">
-          {VIDEOS.map((video, i) => (
-            <motion.article
-              key={video.url}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{
-                delay: i * 0.1,
-                duration: 0.5,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="scrapbook-card p-4 sm:p-5 relative"
-              style={{ transform: `rotate(${i % 2 === 0 ? -0.6 : 0.6}deg)` }}
+        {/* Posts, as links */}
+        <motion.ul
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.15, duration: 0.6 }}
+          className="max-w-3xl divide-y divide-ink/10"
+        >
+          {POSTS.map((post) => (
+            <li
+              key={post.url}
+              className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
             >
-              <div
-                className={`tape w-14 -top-3 left-5 ${
-                  i % 3 === 0
-                    ? 'tape-blue'
-                    : i % 3 === 1
-                      ? 'tape-green'
-                      : 'tape-pink'
-                } ${i % 2 === 0 ? '-rotate-2' : 'rotate-2'}`}
-              />
-
-              <div className="flex items-center justify-between mb-3 pt-2">
-                <span className="badge-x font-heading font-bold px-2.5 py-1 rounded-sm">
-                  𝕏
-                </span>
-                <span className="type-video text-[11px] text-ink-muted font-heading uppercase tracking-wider">
-                  Video
-                </span>
-              </div>
-
-              <h3 className="font-heading font-bold text-base mb-1 leading-snug tracking-tight">
-                {video.title}
-              </h3>
-              <p className="text-[12px] text-ink-muted font-heading uppercase tracking-wider mb-3">
-                {video.views}
-              </p>
-
-              <TweetEmbed url={video.url} />
-            </motion.article>
+              <a
+                href={post.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[16px] text-ink border-b border-ink/15 pb-px self-start transition-colors hover:text-accent hover:border-accent/50"
+              >
+                {post.title}
+              </a>
+              <span
+                className={`type-${post.type} shrink-0 text-[12px] text-ink-muted font-heading uppercase tracking-wider`}
+              >
+                {post.type === 'video' ? 'Video' : 'Article'} · {post.date}
+              </span>
+            </li>
           ))}
-        </div>
+        </motion.ul>
 
         {/* See-all pink link */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
-          transition={{ delay: 0.4, duration: 0.6 }}
-          className="text-center mt-14"
+          transition={{ delay: 0.3, duration: 0.6 }}
+          className="mt-8"
         >
           <a
-            href="https://x.com/Moon_strk"
+            href="https://x.com/onlyonealexia"
             target="_blank"
             rel="noopener noreferrer"
             className="font-heading font-semibold text-lg hover:underline"

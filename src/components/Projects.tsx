@@ -60,6 +60,12 @@ function ProjectCard({
   isLeft: boolean
   isInView: boolean
 }) {
+  const primaryUrl = project.liveUrl ?? project.githubUrl
+  const links = [
+    { label: 'live', href: project.liveUrl },
+    { label: 'github', href: project.githubUrl },
+  ].filter((link): link is { label: string; href: string } => Boolean(link.href))
+
   return (
     <div className="relative flex items-center">
       {/* Thread dot */}
@@ -112,7 +118,18 @@ function ProjectCard({
             </span>
 
             <h3 className="font-heading font-bold text-xl sm:text-2xl mb-3 pr-14 tracking-tight">
-              {project.title}
+              {primaryUrl ? (
+                <a
+                  href={primaryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border-b-2 border-ink/15 pb-px transition-colors hover:text-accent hover:border-accent/50"
+                >
+                  {project.title}
+                </a>
+              ) : (
+                project.title
+              )}
             </h3>
 
             <p className="text-ink-light leading-[1.75] mb-5 text-[15px]">
@@ -132,27 +149,18 @@ function ProjectCard({
             </div>
 
             {/* Links */}
-            <div className="flex items-center gap-5">
-              {project.githubUrl && (
+            <div className="flex flex-wrap items-center gap-3">
+              {links.map((link) => (
                 <a
-                  href={project.githubUrl}
+                  key={link.label}
+                  href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-heading font-semibold text-ink hover:text-accent transition-colors underline underline-offset-4 decoration-ink/20 hover:decoration-accent"
+                  className="font-mono text-xs text-accent border-b border-accent/20 pb-px transition-colors hover:text-ink hover:border-ink/40"
                 >
-                  View Code →
+                  [{link.label}]
                 </a>
-              )}
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-heading font-semibold text-accent hover:text-accent/70 transition-colors underline underline-offset-4 decoration-accent/30"
-                >
-                  Live Demo →
-                </a>
-              )}
+              ))}
             </div>
           </div>
         </div>
